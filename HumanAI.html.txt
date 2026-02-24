@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human AI Assistant - Ultimate Free</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg1:#141E30;
+--bg2:#243B55;
+--card:rgba(255,255,255,0.1);
+--text:white;
+}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,var(--bg1),var(--bg2));
+color:var(--text);
+min-height:100vh;
+transition:0.5s;
+}
+
+.container{
+max-width:520px;
+margin:auto;
+padding:20px;
+}
+
+.header{
+text-align:center;
+font-size:26px;
+font-weight:700;
+margin-bottom:5px;
+}
+
+.sub{
+text-align:center;
+font-size:13px;
+opacity:0.8;
+margin-bottom:20px;
+}
+
+.card{
+background:var(--card);
+padding:18px;
+border-radius:20px;
+margin-bottom:18px;
+backdrop-filter:blur(20px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+animation:fade 0.8s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+input,button,select{
+width:100%;
+padding:12px;
+margin-top:8px;
+border-radius:12px;
+border:none;
+font-size:14px;
+}
+
+button{
+background:white;
+color:black;
+cursor:pointer;
+font-weight:500;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.voice{
+background:#ff00cc;
+color:white;
+}
+
+ul{list-style:none;padding:0;}
+li{
+background:rgba(255,255,255,0.2);
+padding:8px;
+margin-top:6px;
+border-radius:10px;
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+font-size:12px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">?? Human AI Assistant</div>
+<div class="sub">Next Generation Smart Web Application</div>
+
+<select onchange="themeChange(this.value)">
+<option value="blue">Blue Theme</option>
+<option value="purple">Purple Theme</option>
+<option value="green">Green Theme</option>
+<option value="red">Red Theme</option>
+<option value="dark">Dark Theme</option>
+</select>
+
+<div class="card">
+<h3>?? Voice Command</h3>
+<button class="voice" onclick="startVoice()">Start Listening</button>
+<p id="voiceText"></p>
+</div>
+
+<div class="card">
+<h3>?? Smart Search</h3>
+<input type="text" id="searchInput" placeholder="Search anything...">
+<button onclick="search()">Search Google</button>
+</div>
+
+<div class="card">
+<h3>? Task Reminder</h3>
+<input type="text" id="taskInput" placeholder="Enter task">
+<input type="datetime-local" id="taskTime">
+<button onclick="addTask()">Add Task</button>
+<ul id="taskList"></ul>
+</div>
+
+<div class="card">
+<h3>?? Simple AI Q&A</h3>
+<input type="text" id="questionInput" placeholder="Ask about HTML, CSS, JS, AI">
+<button onclick="answer()">Ask</button>
+<p id="answerBox"></p>
+</div>
+
+<div class="footer">
+© 2026 Human AI Assistant | 100% Free Version
+</div>
+
+</div>
+
+<script>
+
+// THEME CHANGE
+function themeChange(t){
+if(t==="blue"){set('#141E30','#243B55')}
+if(t==="purple"){set('#41295a','#2F0743')}
+if(t==="green"){set('#134E5E','#71B280')}
+if(t==="red"){set('#cb2d3e','#ef473a')}
+if(t==="dark"){set('#000000','#434343')}
+}
+function set(a,b){
+document.documentElement.style.setProperty('--bg1',a);
+document.documentElement.style.setProperty('--bg2',b);
+}
+
+// SEARCH
+function search(){
+let q=document.getElementById("searchInput").value;
+window.open("https://www.google.com/search?q="+q,"_blank");
+}
+
+// TASK
+function addTask(){
+let text=document.getElementById("taskInput").value;
+let time=document.getElementById("taskTime").value;
+if(!text||!time){alert("Enter task & time");return;}
+let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+tasks.push({text,time});
+localStorage.setItem("tasks",JSON.stringify(tasks));
+showTasks();
+}
+function showTasks(){
+let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+let list=document.getElementById("taskList");
+list.innerHTML="";
+tasks.forEach(t=>{
+let li=document.createElement("li");
+li.innerText=t.text+" - "+new Date(t.time).toLocaleString();
+list.appendChild(li);
+});
+}
+showTasks();
+
+// SIMPLE AI
+function answer(){
+let q=document.getElementById("questionInput").value.toLowerCase();
+let a="";
+if(q.includes("html")) a="HTML builds website structure.";
+else if(q.includes("css")) a="CSS styles websites.";
+else if(q.includes("javascript")) a="JavaScript makes websites interactive.";
+else if(q.includes("ai")) a="AI means Artificial Intelligence.";
+else a="Ask about HTML, CSS, JS or AI.";
+document.getElementById("answerBox").innerText=a;
+}
+
+// VOICE
+function startVoice(){
+if(!('webkitSpeechRecognition'in window)){
+alert("Voice not supported in this browser");
+return;
+}
+let rec=new webkitSpeechRecognition();
+rec.lang="en-US";
+rec.start();
+rec.onresult=function(e){
+let text=e.results[0][0].transcript;
+document.getElementById("voiceText").innerText="You said: "+text;
+document.getElementById("searchInput").value=text;
+};
+}
+
+</script>
+
+</body>
+</html>
